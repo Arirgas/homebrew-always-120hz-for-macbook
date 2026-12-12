@@ -1,0 +1,26 @@
+cask "always-120hz" do
+  version "@VERSION@"
+  sha256 "@SHA256@"
+
+  # Both a local tap and a GitHub clone carry the same versioned source archive.
+  url "file://#{File.expand_path("../Archives/always-120hz-#{version}.tar.gz", __dir__)}"
+  name "Always 120Hz for MacBook"
+  desc "Request 120 Hz on MacBook Pro and compare system power use"
+  homepage "https://github.com/Arirgas/homebrew-always-120hz-for-macbook"
+
+  depends_on arch: :arm64
+  depends_on macos: :sonoma
+
+  installer script: {
+    executable: "/usr/bin/make",
+    args:       ["-C", "#{staged_path}/always-120hz-#{version}", "app"],
+    sudo:       false,
+  }
+  app "always-120hz-#{version}/build/Always 120Hz for MacBook.app"
+
+  uninstall quit: "app.pulse120.macos"
+
+  zap trash: "~/Library/Preferences/app.pulse120.macos.plist"
+
+  caveats "Builds Always 120Hz for MacBook from Swift sources using your local Xcode Command Line Tools."
+end
